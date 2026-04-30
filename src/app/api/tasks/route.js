@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import Task from "@/models/Task";
 import Project from "@/models/Project";
+import User from "@/models/User";
 import { requireAuth, requireAdmin } from "@/lib/auth";
 import { taskSchema, validate } from "@/lib/validations";
 
