@@ -46,7 +46,7 @@ A full-stack task management application for teams with role-based access, proje
    npm run dev
    ```
 
-5. Open [team-task-manager-production-0ae5.up.railway.app](team-task-manager-production-0ae5.up.railway.app) in your browser.
+5. Open [https://github.com/Ayush12kumar/team-task-manager](https://github.com/Ayush12kumar/team-task-manager) in your browser.
 
 ### First Time Setup
 
