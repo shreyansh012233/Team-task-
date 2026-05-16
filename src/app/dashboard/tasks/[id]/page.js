@@ -20,23 +20,23 @@ export default function TaskDetailPage({ params }) {
   const [error, setError] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
 
-  const fetchTask = async () => {
-    try {
-      const res = await fetch(`/api/tasks/${taskId}`);
-      if (!res.ok) {
-        if (res.status === 404) throw new Error("Task not found");
-        throw new Error("Failed to load task details");
-      }
-      const data = await res.json();
-      setTask(data.task);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchTask = async () => {
+      try {
+        const res = await fetch(`/api/tasks/${taskId}`);
+        if (!res.ok) {
+          if (res.status === 404) throw new Error("Task not found");
+          throw new Error("Failed to load task details");
+        }
+        const data = await res.json();
+        setTask(data.task);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     if (user && taskId) {
       fetchTask();
     }

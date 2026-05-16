@@ -44,7 +44,7 @@ export default function ProjectsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
-          <p className="text-zinc-500 mt-1">Manage and view your team's projects.</p>
+          <p className="text-zinc-500 mt-1">Manage and view your team&apos;s projects.</p>
         </div>
         {user?.role === "admin" && (
           <Link href="/dashboard/projects/new">

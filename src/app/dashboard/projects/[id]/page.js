@@ -27,25 +27,25 @@ export default function ProjectDetailPage({ params }) {
   const [isAddingMember, setIsAddingMember] = useState(false);
   const [memberError, setMemberError] = useState("");
 
-  const fetchProjectData = async () => {
-    try {
-      const res = await fetch(`/api/projects/${projectId}`);
-      if (!res.ok) {
-        if (res.status === 404) throw new Error("Project not found");
-        if (res.status === 403) throw new Error("Access denied to this project");
-        throw new Error("Failed to load project details");
-      }
-      const data = await res.json();
-      setProject(data.project);
-      setTasks(data.tasks || []);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchProjectData = async () => {
+      try {
+        const res = await fetch(`/api/projects/${projectId}`);
+        if (!res.ok) {
+          if (res.status === 404) throw new Error("Project not found");
+          if (res.status === 403) throw new Error("Access denied to this project");
+          throw new Error("Failed to load project details");
+        }
+        const data = await res.json();
+        setProject(data.project);
+        setTasks(data.tasks || []);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     if (user && projectId) {
       fetchProjectData();
     }

@@ -19,25 +19,25 @@ export default function TasksPage() {
   const [statusFilter, setStatusFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const fetchTasks = async () => {
-    setIsLoading(true);
-    try {
-      let url = "/api/tasks?";
-      if (statusFilter) url += `status=${statusFilter}&`;
-      if (searchQuery) url += `search=${encodeURIComponent(searchQuery)}&`;
-      
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Failed to fetch tasks");
-      const data = await res.json();
-      setTasks(data.tasks || []);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchTasks = async () => {
+      setIsLoading(true);
+      try {
+        let url = "/api/tasks?";
+        if (statusFilter) url += `status=${statusFilter}&`;
+        if (searchQuery) url += `search=${encodeURIComponent(searchQuery)}&`;
+        
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Failed to fetch tasks");
+        const data = await res.json();
+        setTasks(data.tasks || []);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     if (user) {
       // Small debounce for search
       const timeoutId = setTimeout(() => {
